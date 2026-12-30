@@ -10,7 +10,7 @@ A design-completo é uma skill em português para o Claude Code, o Codex e o Ant
 npx skills add GarciaFerreiraLucas/design-completo
 ```
 
-**[Instalar no seu programa](#instalar)** · **[fluxo-completo](#fluxo-completo-a-parceira)** · **[backend-completo](#backend-completo-o-que-sustenta-a-tela)** · **[Ver a diferença](#veja-a-diferença)** · **[Exemplos](#exemplos)**
+**[Instalar no seu programa](#instalar)** · **[ideia-completa](#ideia-completa-o-começo-de-tudo)** · **[fluxo-completo](#fluxo-completo-a-parceira)** · **[backend-completo](#backend-completo-o-que-sustenta-a-tela)** · **[Ver a diferença](#veja-a-diferença)** · **[Exemplos](#exemplos)**
 
 ## Por que mais uma skill de design?
 
@@ -29,6 +29,22 @@ Existem skills de design muito boas. Estudamos sete projetos, mais o Carbon, da 
 | Menus e textos aparecem do nada. | Faz movimentos pequenos e fluidos, que mostram o caminho. |
 | O site já existe, e a IA quer refazer tudo. | Separa o que preservar e melhora por partes. Mudança grande, só com a sua aprovação. |
 | Entregou sem conferir. | Revisa celular, teclado, contraste, 10 heurísticas de Nielsen e Leis de UX. |
+
+## ideia-completa, o começo de tudo
+
+**Você conta a ideia. Ela mostra o que você esqueceu.** Antes de criar qualquer tela, a ideia-completa pesquisa o ramo e monta o mapa do que um sistema daquele tipo costuma precisar.
+
+| Você já passou por isso? | O que ela faz |
+| --- | --- |
+| Pediu um sistema de loja e só depois lembrou da garantia. | Segue a história inteira, do primeiro contato até o cliente voltar. |
+| A IA perguntou o que você queria, e você não sabia responder. | Pesquisa antes e já traz a resposta recomendada. Você só ajusta. |
+| Cada parte funciona, mas juntas não fecham. | Segue cada acontecimento em tudo em que ele mexe: venda, estoque, caixa e nota. |
+| A lista ficou enorme e o sistema nunca saiu. | Separa em agora, depois e não precisa. A primeira versão resolve uma história completa. |
+| Ninguém pensou no primeiro dia de uso. | Planeja como entram os clientes, o estoque e as dívidas do caderno. |
+
+Regra de nota fiscal, garantia e imposto só entra com fonte oficial, e ela indica o que confirmar com o contador.
+
+**A ordem das quatro:** ideia → fluxo → design → back-end. Cada uma também funciona sozinha.
 
 ## fluxo-completo, a parceira
 
@@ -119,7 +135,7 @@ npx skills add GarciaFerreiraLucas/design-completo -s "*" -g -a antigravity
 npx skills add GarciaFerreiraLucas/design-completo -s "*" -g -a claude-code codex antigravity
 ```
 
-Os comandos instalam as três skills. Para instalar só uma, troque `"*"` por `design-completo`, `fluxo-completo` ou `backend-completo`. O `-g` deixa tudo disponível em todos os seus projetos. Sem ele, fica só na pasta atual. Se o programa já estava aberto, abra de novo.
+Os comandos instalam as quatro skills. Para instalar só uma, troque `"*"` por `ideia-completa`, `design-completo`, `fluxo-completo` ou `backend-completo`. O `-g` deixa tudo disponível em todos os seus projetos. Sem ele, fica só na pasta atual. Se o programa já estava aberto, abra de novo.
 
 <details>
 <summary>Instalar sem o terminal</summary>
@@ -140,11 +156,15 @@ Peça normalmente, ou chame pelo nome:
 
 | Programa | Como chamar |
 | --- | --- |
-| Claude Code | `/design-completo`, `/fluxo-completo` ou `/backend-completo` |
-| Codex | `$design-completo`, `$fluxo-completo` ou `$backend-completo` |
-| Antigravity | `/design-completo`, `/fluxo-completo` ou `/backend-completo` |
+| Claude Code | `/ideia-completa`, `/design-completo`, `/fluxo-completo` ou `/backend-completo` |
+| Codex | `$ideia-completa`, `$design-completo`, `$fluxo-completo` ou `$backend-completo` |
+| Antigravity | `/ideia-completa`, `/design-completo`, `/fluxo-completo` ou `/backend-completo` |
 
 Para começar, copie um destes pedidos:
+
+```text
+Use a ideia-completa: quero um sistema para a minha loja. Me mostre o que eu esqueci, sem construir nada ainda.
+```
 
 ```text
 Use a design-completo e crie o sistema da minha loja.
@@ -178,7 +198,7 @@ Baixe o repositório e abra os dois primeiros no navegador:
 
 **Vai mudar meu site inteiro?** Não sem você aprovar. Também dá para pedir só a revisão, sem editar nada.
 
-**Posso usar com outras skills?** Pode. As três foram feitas para andar juntas. Com outras skills do mesmo assunto, prefira uma por vez, para uma não contradizer a outra.
+**Posso usar com outras skills?** Pode. As quatro foram feitas para andar juntas. Com outras skills do mesmo assunto, prefira uma por vez, para uma não contradizer a outra.
 
 **É grátis?** Sim, com licença MIT. Você pode usar, mudar e compartilhar.
 
@@ -191,6 +211,8 @@ Texto original. O método de perguntas foi inspirado na [grill-me](https://githu
 A fluxo-completo partiu do estudo de ux-audit ([jezweb](https://github.com/jezweb/claude-skills), [VladPolyakov-art](https://github.com/VladPolyakov-art/ux-audit) e [EliaAlberti](https://github.com/EliaAlberti/ux-audit-skill)), [journey](https://github.com/ghaida/intent), [user-flow-mapper](https://github.com/SkillMedev/skills), [ux-audit-walkthrough](https://github.com/AIPexStudio/AIPex) e [neo-user-journey](https://github.com/Cornjebus/neo-user-journey).
 
 A backend-completo partiu do estudo de [agent-skills](https://github.com/addyosmani/agent-skills), de Addy Osmani, [agent-skills](https://github.com/supabase/agent-skills), da Supabase, [agents](https://github.com/wshobson/agents), [skills de livros](https://github.com/wondelai/skills), [senior-backend](https://github.com/alirezarezvani/claude-skills), [claudekit-skills](https://github.com/mrgoonie/claudekit-skills), [backend-patterns](https://github.com/affaan-m/everything-claude-code) e [backend-dev-guidelines](https://github.com/sickn33/antigravity-awesome-skills).
+
+A ideia-completa partiu do estudo de [BA Toolkit](https://www.npmjs.com/package/@kudusov.takhir/ba-toolkit), [vibe-check](https://github.com/texasbedouin/vibe-check), [gen-specs-as-issues](https://github.com/github/awesome-copilot), [requirements-clarity](https://github.com/softaworks/agent-toolkit) e [interview-me e idea-refine](https://github.com/addyosmani/agent-skills), de Addy Osmani.
 
 Projeto independente, sem vínculo com Apple, IBM, Supabase, Anthropic, OpenAI ou Google.
 
