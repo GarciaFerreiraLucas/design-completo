@@ -10,7 +10,7 @@ A design-completo é uma skill em português para o Claude Code, o Codex e o Ant
 npx skills add GarciaFerreiraLucas/design-completo
 ```
 
-**[Instalar no seu programa](#instalar)** · **[fluxo-completo](#fluxo-completo-a-parceira)** · **[Ver a diferença](#veja-a-diferença)** · **[Exemplos](#exemplos)**
+**[Instalar no seu programa](#instalar)** · **[fluxo-completo](#fluxo-completo-a-parceira)** · **[backend-completo](#backend-completo-o-que-sustenta-a-tela)** · **[Ver a diferença](#veja-a-diferença)** · **[Exemplos](#exemplos)**
 
 ## Por que mais uma skill de design?
 
@@ -45,6 +45,22 @@ Existem skills de design muito boas. Estudamos sete projetos, mais o Carbon, da 
 Ela pesquisa antes de recomendar e pergunta sempre com uma opção recomendada, duas alternativas e espaço para a sua.
 
 **Juntas:** o fluxo lista os casos, o design monta a tela, e as duas conferem se nada sumiu e se nada está sobrando.
+
+## backend-completo, o que sustenta a tela
+
+**"Salvo" só depois de salvo.** A fluxo-completo diz o que a tela promete. A backend-completo faz o servidor cumprir, com código que o próximo programador entende.
+
+| Você já passou por isso? | O que ela faz |
+| --- | --- |
+| Um arquivo enorme faz tudo. | Pastas por assunto, arquivos por função e uma responsabilidade em cada um. |
+| Variável `d`, função `processa()`. | O nome diz o que a coisa é ou faz: `diasDeAtraso`, `calcularJurosDaParcela()`. |
+| Um cliente consegue abrir o dado de outro. | Confere no servidor quem é, se pode e se o registro é dele. Testa com duas contas. |
+| Clicou duas vezes, cobrou duas vezes. | Uma chave por ação. Repetir o pedido não duplica nada. |
+| A conta fecha com centavos a menos. | Dinheiro em centavos, regra testada e histórico de quem mudou. |
+| O backup existe, mas ninguém testou. | Só conta o backup que já foi restaurado. |
+| Sistema pequeno com arquitetura de gigante. | Começa simples. Peça nova só entra quando resolve um problema real. |
+
+Serve para qualquer linguagem, com atenção extra a Postgres e Supabase. Tem um [exemplo que roda](exemplos/contas-a-receber), com 17 testes: 20 cliques no mesmo botão viram um recebimento só.
 
 ## Veja a diferença
 
@@ -103,7 +119,7 @@ npx skills add GarciaFerreiraLucas/design-completo -s "*" -g -a antigravity
 npx skills add GarciaFerreiraLucas/design-completo -s "*" -g -a claude-code codex antigravity
 ```
 
-Os comandos instalam as duas skills. Para instalar só uma, troque `"*"` por `design-completo` ou `fluxo-completo`. O `-g` deixa tudo disponível em todos os seus projetos. Sem ele, ela fica só na pasta atual. Se o programa já estava aberto, abra de novo.
+Os comandos instalam as três skills. Para instalar só uma, troque `"*"` por `design-completo`, `fluxo-completo` ou `backend-completo`. O `-g` deixa tudo disponível em todos os seus projetos. Sem ele, fica só na pasta atual. Se o programa já estava aberto, abra de novo.
 
 <details>
 <summary>Instalar sem o terminal</summary>
@@ -124,9 +140,9 @@ Peça normalmente, ou chame pelo nome:
 
 | Programa | Como chamar |
 | --- | --- |
-| Claude Code | `/design-completo` ou `/fluxo-completo` |
-| Codex | `$design-completo` ou `$fluxo-completo` |
-| Antigravity | `/design-completo` ou `/fluxo-completo` |
+| Claude Code | `/design-completo`, `/fluxo-completo` ou `/backend-completo` |
+| Codex | `$design-completo`, `$fluxo-completo` ou `$backend-completo` |
+| Antigravity | `/design-completo`, `/fluxo-completo` ou `/backend-completo` |
 
 Para começar, copie um destes pedidos:
 
@@ -142,14 +158,19 @@ Revise o design do meu site com a design-completo. Não edite nada ainda.
 Use a fluxo-completo no cadastro do meu sistema: o que falta e o que dá para encurtar?
 ```
 
+```text
+Revise meu back-end com a backend-completo, do risco mais grave ao menor. Não edite nada ainda.
+```
+
 ## Exemplos
 
 ![Sistema de loja criado como exemplo da skill](imagens/loja-venda.png)
 
-Baixe o repositório e abra no navegador:
+Baixe o repositório e abra os dois primeiros no navegador:
 
 - [`exemplos/loja/index.html`](exemplos/loja/index.html): sistema de uma loja de celulares fictícia, com venda, estoque e consertos. Todos os dados são de exemplo.
 - [`exemplos/campos.html`](exemplos/campos.html): formulário com campos limpos e rótulo que sobe.
+- [`exemplos/contas-a-receber`](exemplos/contas-a-receber): back-end pequeno, com banco e testes. Este roda no terminal, com Node.js e Postgres.
 
 ## Dúvidas
 
@@ -157,7 +178,7 @@ Baixe o repositório e abra no navegador:
 
 **Vai mudar meu site inteiro?** Não sem você aprovar. Também dá para pedir só a revisão, sem editar nada.
 
-**Posso usar com outras skills?** Pode. A design-completo e a fluxo-completo foram feitas para andar juntas. Com outras skills de design, prefira uma por vez, para uma não contradizer a outra.
+**Posso usar com outras skills?** Pode. As três foram feitas para andar juntas. Com outras skills do mesmo assunto, prefira uma por vez, para uma não contradizer a outra.
 
 **É grátis?** Sim, com licença MIT. Você pode usar, mudar e compartilhar.
 
@@ -169,7 +190,9 @@ Texto original. O método de perguntas foi inspirado na [grill-me](https://githu
 
 A fluxo-completo partiu do estudo de ux-audit ([jezweb](https://github.com/jezweb/claude-skills), [VladPolyakov-art](https://github.com/VladPolyakov-art/ux-audit) e [EliaAlberti](https://github.com/EliaAlberti/ux-audit-skill)), [journey](https://github.com/ghaida/intent), [user-flow-mapper](https://github.com/SkillMedev/skills), [ux-audit-walkthrough](https://github.com/AIPexStudio/AIPex) e [neo-user-journey](https://github.com/Cornjebus/neo-user-journey).
 
-Projeto independente, sem vínculo com Apple, IBM, Anthropic, OpenAI ou Google.
+A backend-completo partiu do estudo de [agent-skills](https://github.com/addyosmani/agent-skills), de Addy Osmani, [agent-skills](https://github.com/supabase/agent-skills), da Supabase, [agents](https://github.com/wshobson/agents), [skills de livros](https://github.com/wondelai/skills), [senior-backend](https://github.com/alirezarezvani/claude-skills), [claudekit-skills](https://github.com/mrgoonie/claudekit-skills), [backend-patterns](https://github.com/affaan-m/everything-claude-code) e [backend-dev-guidelines](https://github.com/sickn33/antigravity-awesome-skills).
+
+Projeto independente, sem vínculo com Apple, IBM, Supabase, Anthropic, OpenAI ou Google.
 
 ## Licença
 
