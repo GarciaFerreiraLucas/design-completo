@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campos com rótulo que sobe</title>
+<style>
+:root{color-scheme:light dark;--fundo:light-dark(#f5f5f7,#111113);--superficie:light-dark(#fff,#1c1c1e);--texto:light-dark(#1d1d1f,#f5f5f7);--texto-2:light-dark(#5f5f66,#a9a9b0);--destaque:light-dark(#0066cc,#0a6fdb);--destaque-texto:light-dark(#0066cc,#62adff);--borda-campo:light-dark(#85858b,#7f7f86);--erro:light-dark(#c4232b,#ff7b78);--fluida:cubic-bezier(.45,.05,.2,1);--sobe:380ms}
+*{box-sizing:border-box;margin:0}
+body{background:var(--fundo);color:var(--texto);font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:clamp(16px,6vw,64px) 16px}
+form{max-width:520px;margin:auto;background:var(--superficie);border-radius:28px;padding:clamp(24px,5vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+h1{font-size:1.75rem;line-height:1.2;letter-spacing:-.02em;grid-column:1/-1}
+.inteiro{grid-column:1/-1}
+.campo{position:relative;min-width:0;align-self:start}
+.campo input,.campo textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--borda-campo);border-radius:12px;height:56px;padding:0 16px;outline:0;box-shadow:inset 0 0 0 1px transparent;transition:border-color 260ms ease,box-shadow 260ms ease}
+.campo textarea{height:120px;padding-block:16px;resize:vertical;display:block}
+.campo label{position:absolute;left:12px;top:16px;padding:0 4px;max-width:calc(100% - 24px);line-height:24px;color:var(--texto-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;transform-origin:0 50%;transition:transform var(--sobe) var(--fluida),color 260ms ease;isolation:isolate}
+/* tampa da borda: abre junto com a subida */
+.campo label::before{content:"";position:absolute;z-index:-1;inset:calc(50% - 4px) 0 auto;height:8px;background:var(--superficie);transform:scaleX(0);transition:transform var(--sobe) var(--fluida)}
+.campo :is(input,textarea):is(:focus,:not(:placeholder-shown),:autofill)~label{transform:translateY(-28px) scale(.8125)}
+.campo :is(input,textarea):is(:focus,:not(:placeholder-shown),:autofill)~label::before{transform:none}
+.campo :is(input,textarea):focus{border-color:var(--destaque-texto);box-shadow:inset 0 0 0 1px var(--destaque-texto)}
+.campo :focus~label{color:var(--destaque-texto)}
+@media(hover:hover){.campo :is(input,textarea):hover:not(:focus){border-color:var(--texto)}}
+.campo [aria-invalid=true]{border-color:var(--erro)!important;box-shadow:inset 0 0 0 1px var(--erro)!important}.campo [aria-invalid=true]~label{color:var(--erro)}
+.nota{display:grid;grid-template-rows:0fr;opacity:0;font-size:.8125rem;line-height:18px;padding:0 16px;color:var(--erro);transition:grid-template-rows 320ms var(--fluida),opacity 260ms ease}.nota>span{overflow:hidden;min-height:0}.nota>span::before{content:'';display:block;height:4px}.nota.abre{grid-template-rows:1fr;opacity:1}
+button{grid-column:1/-1;font:600 1.0625rem system-ui,sans-serif;min-height:50px;border:0;border-radius:999px;background:var(--destaque);color:#fff;cursor:pointer;transition:scale 220ms var(--fluida),background-color 200ms}button:active{scale:.97}@media(hover:hover){button:hover{background:color-mix(in srgb,var(--destaque) 88%,#000)}}button span{display:inline-block;transition:opacity 180ms ease,transform 220ms var(--fluida)}button.troca span{opacity:0;transform:translateY(-6px)}
+button:focus-visible{outline:2px solid var(--destaque-texto);outline-offset:2px}
+@media(max-width:420px){form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html:not(.com-movimento) :is(.campo label,.campo label::before,.nota,button,button span){transition-property:opacity,color,background-color}
+html:not(.com-movimento) .campo :is(input,textarea):is(:focus,:not(:placeholder-shown))~label{animation:chega 320ms ease}}
+@keyframes chega{from{opacity:0}}
+.sistema{max-width:520px;margin:0 auto 16px;font-size:.9375rem;color:var(--texto-2);display:none}.sistema button{all:unset;cursor:pointer;color:var(--destaque-texto);font-weight:600;padding:12px 0}.sistema button:focus-visible{outline:2px solid}
+@media(prefers-reduced-motion:reduce){html:not(.com-movimento) .sistema{display:block}}
+</style></head><body>
+<p class="sistema">Seu aparelho pede menos movimento, então as animações estão reduzidas. <button type="button" id="ligar">Ver com movimento</button></p>
+<form id="f" novalidate><h1>Seus dados</h1>
+<div class="campo"><input id="nome" autocomplete="given-name" placeholder=" " required><label for="nome">Nome</label><span class="nota" id="n-nome"><span></span></span></div>
+<div class="campo"><input id="sobrenome" autocomplete="family-name" placeholder=" " required><label for="sobrenome">Sobrenome</label><span class="nota" id="n-sobrenome"><span></span></span></div>
+<div class="campo"><input id="cpf" inputmode="numeric" autocomplete="off" placeholder=" " required><label for="cpf">CPF</label><span class="nota" id="n-cpf"><span></span></span></div>
+<div class="campo"><input id="tel" type="tel" autocomplete="tel-national" placeholder=" " required><label for="tel">Telefone com DDD</label><span class="nota" id="n-tel"><span></span></span></div>
+<div class="campo inteiro"><input id="email" type="email" autocomplete="email" placeholder=" " required><label for="email">E-mail</label><span class="nota" id="n-email"><span></span></span></div>
+<div class="campo inteiro"><textarea id="msg" placeholder=" "></textarea><label for="msg">Mensagem (opcional)</label></div>
+<button><span>Continuar</span></button></form>
+<script>{
+document.getElementById('ligar').onclick=()=>document.documentElement.classList.add('com-movimento');
+const $=i=>document.getElementById(i),n=s=>s.replace(/\D/g,'');
+// a máscara formata o que a pessoa digita ou cola e mantém o cursor no lugar
+const mascara=(e,fn)=>e.addEventListener('input',()=>{const antes=n(e.value.slice(0,e.selectionStart)).length;e.value=fn(n(e.value));let p=0,c=0;while(c<antes&&p<e.value.length)if(/\d/.test(e.value[p++]))c++;if(antes)e.setSelectionRange(p,p)});
+mascara($('cpf'),d=>d.slice(0,11).replace(/(\d{3})(?=\d)/,'$1.').replace(/(\.\d{3})(?=\d)/,'$1.').replace(/(\.\d{3}\.\d{3})(?=\d)/,'$1-'));
+mascara($('tel'),d=>{if(d.length>11&&d.startsWith('55'))d=d.slice(2);d=d.slice(0,11);return d.length<3?d:`(${d.slice(0,2)}) `+(d.length<7?d.slice(2):d.slice(2,d.length>10?7:6)+'-'+d.slice(d.length>10?7:6))});
+const regras={nome:v=>v.trim()?'':'Digite seu nome',sobrenome:v=>v.trim()?'':'Digite seu sobrenome',cpf:v=>n(v).length===11?'':'O CPF tem 11 números',tel:v=>n(v).length>=10?'':'Inclua o DDD e o número',email:v=>/^\S+@\S+\.\S+$/.test(v)?'':'Confira o e-mail: falta uma parte do endereço'};
+const conferir=i=>{const m=regras[i]($(i).value);const a=$('n-'+i);if(m)a.firstChild.textContent=m;a.classList.toggle('abre',!!m);$(i).ariaInvalid=m?'true':'false';$(i).setAttribute('aria-describedby','n-'+i);return !m};
+for(const i in regras){$(i).addEventListener('blur',()=>$(i).value&&conferir(i));$(i).addEventListener('input',()=>$(i).ariaInvalid==='true'&&conferir(i))}
+$('f').onsubmit=e=>{e.preventDefault();const ruins=Object.keys(regras).filter(i=>!conferir(i));if(ruins[0])$(ruins[0]).focus();else{const b=e.submitter,t=b.firstChild;b.classList.add('troca');setTimeout(()=>{t.textContent='Dados conferidos ✓';b.classList.remove('troca')},200)}};
+}</script></body></html>
