@@ -82,28 +82,28 @@ Precisa do [Node.js](https://nodejs.org/). Rode no terminal o comando do program
 **Claude Code**
 
 ```bash
-npx skills add GarciaFerreiraLucas/design-completo -s '*' -g -a claude-code
+npx skills add GarciaFerreiraLucas/design-completo -s "*" -g -a claude-code
 ```
 
 **Codex**
 
 ```bash
-npx skills add GarciaFerreiraLucas/design-completo -s '*' -g -a codex
+npx skills add GarciaFerreiraLucas/design-completo -s "*" -g -a codex
 ```
 
 **Antigravity**
 
 ```bash
-npx skills add GarciaFerreiraLucas/design-completo -s '*' -g -a antigravity
+npx skills add GarciaFerreiraLucas/design-completo -s "*" -g -a antigravity
 ```
 
 **Os três de uma vez**
 
 ```bash
-npx skills add GarciaFerreiraLucas/design-completo -s '*' -g -a claude-code codex antigravity
+npx skills add GarciaFerreiraLucas/design-completo -s "*" -g -a claude-code codex antigravity
 ```
 
-Os comandos instalam as duas skills. Para instalar só uma, troque `'*'` por `design-completo` ou `fluxo-completo`. O `-g` deixa tudo disponível em todos os seus projetos. Sem ele, ela fica só na pasta atual. Se o programa já estava aberto, abra de novo.
+Os comandos instalam as duas skills. Para instalar só uma, troque `"*"` por `design-completo` ou `fluxo-completo`. O `-g` deixa tudo disponível em todos os seus projetos. Sem ele, ela fica só na pasta atual. Se o programa já estava aberto, abra de novo.
 
 <details>
 <summary>Instalar sem o terminal</summary>
