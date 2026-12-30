@@ -10,7 +10,7 @@ A design-completo é uma skill em português para o Claude Code, o Codex e o Ant
 npx skills add GarciaFerreiraLucas/design-completo
 ```
 
-**[Instalar no seu programa](#instalar)** · **[Ver a diferença](#veja-a-diferença)** · **[Exemplos](#exemplos)**
+**[Instalar no seu programa](#instalar)** · **[fluxo-completo](#fluxo-completo-a-parceira)** · **[Ver a diferença](#veja-a-diferença)** · **[Exemplos](#exemplos)**
 
 ## Por que mais uma skill de design?
 
@@ -29,6 +29,22 @@ Existem skills de design muito boas. Estudamos sete projetos, mais o Carbon, da 
 | Menus e textos aparecem do nada. | Faz movimentos pequenos e fluidos, que mostram o caminho. |
 | O site já existe, e a IA quer refazer tudo. | Separa o que preservar e melhora por partes. Mudança grande, só com a sua aprovação. |
 | Entregou sem conferir. | Revisa celular, teclado, contraste, 10 heurísticas de Nielsen e Leis de UX. |
+
+## fluxo-completo, a parceira
+
+**Diminua passos, nunca possibilidades.** A design-completo cuida de cada tela. A fluxo-completo cuida do caminho entre elas: o que a pessoa precisa conseguir fazer, em quantos toques e o que acontece quando algo dá errado.
+
+| Você já passou por isso? | O que ela faz |
+| --- | --- |
+| Dá para cadastrar, mas não para editar, excluir ou recuperar. | Confere 12 possibilidades para cada coisa do sistema. |
+| O cliente deve R$ 1.910, e a tela só deixa receber tudo. | Abre o total: só o atrasado, uma venda, uma parcela ou outro valor. |
+| Tudo pede "Tem certeza?". | "Desfazer" no que é leve. Segurar e confirmar só no que é grave. |
+| Para caber tudo, a tela ficou cheia. | O comum fica à vista, e o resto, a um toque, com nome claro. |
+| "Parece que está funcionando." | Usa o sistema de verdade, tenta quebrar e diz se flui, tropeça ou trava. |
+
+Ela pesquisa antes de recomendar e pergunta sempre com uma opção recomendada, duas alternativas e espaço para a sua.
+
+**Juntas:** o fluxo lista os casos, o design monta a tela, e as duas conferem se nada sumiu e se nada está sobrando.
 
 ## Veja a diferença
 
@@ -66,33 +82,33 @@ Precisa do [Node.js](https://nodejs.org/). Rode no terminal o comando do program
 **Claude Code**
 
 ```bash
-npx skills add GarciaFerreiraLucas/design-completo -g -a claude-code
+npx skills add GarciaFerreiraLucas/design-completo -s '*' -g -a claude-code
 ```
 
 **Codex**
 
 ```bash
-npx skills add GarciaFerreiraLucas/design-completo -g -a codex
+npx skills add GarciaFerreiraLucas/design-completo -s '*' -g -a codex
 ```
 
 **Antigravity**
 
 ```bash
-npx skills add GarciaFerreiraLucas/design-completo -g -a antigravity
+npx skills add GarciaFerreiraLucas/design-completo -s '*' -g -a antigravity
 ```
 
 **Os três de uma vez**
 
 ```bash
-npx skills add GarciaFerreiraLucas/design-completo -g -a claude-code codex antigravity
+npx skills add GarciaFerreiraLucas/design-completo -s '*' -g -a claude-code codex antigravity
 ```
 
-O `-g` deixa a skill disponível em todos os seus projetos. Sem ele, ela fica só na pasta atual. Se o programa já estava aberto, abra de novo.
+Os comandos instalam as duas skills. Para instalar só uma, troque `'*'` por `design-completo` ou `fluxo-completo`. O `-g` deixa tudo disponível em todos os seus projetos. Sem ele, ela fica só na pasta atual. Se o programa já estava aberto, abra de novo.
 
 <details>
 <summary>Instalar sem o terminal</summary>
 
-Baixe o repositório e copie a pasta `skills/design-completo` para:
+Baixe o repositório e copie as pastas de dentro de `skills` para:
 
 | Programa | Pasta |
 | --- | --- |
@@ -108,9 +124,9 @@ Peça normalmente, ou chame pelo nome:
 
 | Programa | Como chamar |
 | --- | --- |
-| Claude Code | `/design-completo` |
-| Codex | `$design-completo` |
-| Antigravity | `/design-completo` |
+| Claude Code | `/design-completo` ou `/fluxo-completo` |
+| Codex | `$design-completo` ou `$fluxo-completo` |
+| Antigravity | `/design-completo` ou `/fluxo-completo` |
 
 Para começar, copie um destes pedidos:
 
@@ -120,6 +136,10 @@ Use a design-completo e crie o sistema da minha loja.
 
 ```text
 Revise o design do meu site com a design-completo. Não edite nada ainda.
+```
+
+```text
+Use a fluxo-completo no cadastro do meu sistema: o que falta e o que dá para encurtar?
 ```
 
 ## Exemplos
@@ -137,7 +157,7 @@ Baixe o repositório e abra no navegador:
 
 **Vai mudar meu site inteiro?** Não sem você aprovar. Também dá para pedir só a revisão, sem editar nada.
 
-**Posso usar com outras skills?** Pode. Para o design, prefira uma por vez, para uma não contradizer a outra.
+**Posso usar com outras skills?** Pode. A design-completo e a fluxo-completo foram feitas para andar juntas. Com outras skills de design, prefira uma por vez, para uma não contradizer a outra.
 
 **É grátis?** Sim, com licença MIT. Você pode usar, mudar e compartilhar.
 
@@ -146,6 +166,8 @@ Gostou? Deixe uma ⭐ e ajude outras pessoas a encontrar. Achou um problema? [Co
 ## Créditos
 
 Texto original. O método de perguntas foi inspirado na [grill-me](https://github.com/mattpocock/skills), de Matt Pocock. As ideias de design partiram do estudo de [Impeccable](https://github.com/pbakaus/impeccable), [Hallmark](https://github.com/Nutlope/hallmark), [apple-skills](https://github.com/al1h3n/apple-skills), [apple-design-skill](https://github.com/dickwu/apple-design-skill), [refactoring-ui-skill](https://github.com/jaywilburn/refactoring-ui-skill), [make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) e [Carbon](https://carbondesignsystem.com/), da IBM.
+
+A fluxo-completo partiu do estudo de ux-audit ([jezweb](https://github.com/jezweb/claude-skills), [VladPolyakov-art](https://github.com/VladPolyakov-art/ux-audit) e [EliaAlberti](https://github.com/EliaAlberti/ux-audit-skill)), [journey](https://github.com/ghaida/intent), [user-flow-mapper](https://github.com/SkillMedev/skills), [ux-audit-walkthrough](https://github.com/AIPexStudio/AIPex) e [neo-user-journey](https://github.com/Cornjebus/neo-user-journey).
 
 Projeto independente, sem vínculo com Apple, IBM, Anthropic, OpenAI ou Google.
 
