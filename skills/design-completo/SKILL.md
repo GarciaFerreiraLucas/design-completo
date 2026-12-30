@@ -106,6 +106,31 @@ Quando algo parecer errado, procure a causa antes de enfeitar:
 .campo input:is(:focus, :not(:placeholder-shown), :autofill) ~ label::before { transform: none; }
 ```
 
+- **Onde o rótulo fica depende da tarefa.** Rótulo que sobe para a borda é só para **formulário de preencher** (cadastro, contato, endereço). Em **ajustes, filtros, pagamento e controles que se alteram**, o título fica parado em cima da caixa, como os demais títulos da tela.
+- **Relato é texto livre.** Descrição e observação vão em um campo só, sem botões de resposta pronta em cima. Botão lado a lado é para filtrar ou mudar situação.
+
+### Nada com cara padrão
+Tudo o que aparece no sistema é desenhado. O visual do Windows, do Chrome ou do celular tem outra cor, outra letra e contraste que você não controla, e quebra a tela na hora em que a pessoa mais olha.
+
+| Não use | Faça |
+|---|---|
+| `<select>`, `<datalist>` | Lista própria: opção ativa em tom claro da marca com texto escuro, escolhida com ✓ |
+| `alert`, `confirm`, `prompt` | Aviso, janela e campo do próprio sistema |
+| `title="..."` | Dica própria, no mouse e no foco |
+| Data, cor, número, caixa de marcar e barra nativos | Componente próprio, ou nativo totalmente redesenhado |
+| Balão de "preencha este campo" | `novalidate` e mensagem embaixo do campo |
+| Barra de rolagem, seleção de texto, preenchimento automático, alça de esticar | Cores e formas do sistema |
+
+- **Próprio não pode ser pior que o padrão.** Mantém o que o nativo dava de graça: setas, Home, End, digitar para achar, Enter, Esc, foco que volta, leitor de tela (`combobox`, `listbox`, `option`), rolagem e tamanho no celular. Siga os [padrões da W3C](https://www.w3.org/WAI/ARIA/apg/patterns/). Se a stack já tem um componente acessível, vista-o em vez de refazer.
+- **Todos os estados são desenhados:** normal, mouse em cima, foco, aberto, escolhido, desativado e erro. Meça o contraste em **cada um**, não só no repouso.
+- **O que o navegador não deixa trocar:** escolher arquivo, imprimir, pedir permissão, teclado do celular e o menu de copiar e colar. Desenhe o botão que abre e o que vem depois.
+
+Procure antes de entregar e confira cada achado (`title` pode ser só o título de um componente). O esperado é não sobrar nada:
+
+```bash
+grep -rnE '<select|<datalist|<progress|<meter|\b(alert|confirm|prompt)\(|type="(date|time|month|color|range|number|checkbox|radio)"|[< ][^>]* title="' src
+```
+
 ### Movimento
 **Nada teleporta.** Tudo o que muda por causa da pessoa passa pelo caminho: rótulo, borda, cor, mensagem de erro, aba, acordeão, menu, item que entra ou sai da lista, texto do botão, tema. São movimentos pequenos, de poucos pixels, com a mesma família de curvas no site inteiro. O site parece vivo sem que ninguém repare em uma animação específica.
 
@@ -151,12 +176,24 @@ Fale como a pessoa fala. Botão começa com verbo e diz o que acontece. Um nome 
 - Desempenho é design: conteúdo principal em até 2,5 s, resposta ao toque em até 200 ms, nada pulando na tela.
 - Rode os testes do projeto e não mude lógica para resolver aparência.
 
+### Junto com o fluxo
+Com a `fluxo-completo` instalada, ela entrega o mapa do que a tela precisa permitir, e você decide como mostrar **sem perder nenhum caso e sem encher a tela**:
+
+- Um número ou assunto principal, uma ação principal, e a escolha mais provável já feita.
+- Total que esconde partes abre **no mesmo lugar**: resumo primeiro, detalhe ao tocar. Casos raros ficam atrás de um nome claro.
+- Diga em uma frase o que vai acontecer antes do botão ("Quita 3 cobranças. Continua devendo R$ 790.").
+- Se não couber limpo, o problema é de organização: agrupe, divida ou mude de camada. Não corte a possibilidade e não diminua a letra.
+
+Sem ela, faça você a pergunta: o que mais alguém pode querer fazer aqui?
+
 ## 4. Revise sempre
 
 Veja a tela renderizada, no celular e no desktop, claro e escuro. Se não conseguir, diga. Passe por tudo abaixo e corrija antes de entregar; no review, relate.
 
 - **Olhar:** em 3 segundos dá para saber para que serve? Com o logo do concorrente, serviria igual? O que dá para tirar?
 - **Praticidade:** faça a tarefa principal até o fim, no celular e só no teclado. Onde foi preciso mirar, arrastar, rolar ou voltar? Troque o controle.
+- **Cara padrão:** abra cada lista, dica, aviso, erro, data e confirmação. Algum veio do navegador? Rode a busca de "Nada com cara padrão".
+- **Contraste:** meça todas as telas e estados, inclusive lista aberta, opção com o mouse em cima e texto desativado que ainda precisa ser lido.
 - **Movimento:** clique, foque, passe o mouse e abra tudo. Algo teleporta, trava ou chama atenção demais?
 - **Nielsen:** (1) mostra o que está acontecendo; (2) fala a língua da pessoa; (3) dá para voltar e desfazer; (4) é consistente; (5) previne erros; (6) mostra em vez de exigir memória; (7) tem atalhos para quem usa muito; (8) só tem o necessário; (9) ajuda a sair do erro; (10) oferece ajuda onde surge a dúvida. No review, nota de 0 a 4 em cada.
 - **Leis de UX:** alvo grande e perto (Fitts), poucas opções por vez (Hick), padrões conhecidos (Jakob), nada para decorar (Miller).
@@ -168,7 +205,8 @@ Veja a tela renderizada, no celular e no desktop, claro e escuro. Se não conseg
 
 ## Fixo
 
-- Contraste de 4,5:1 em texto e 3:1 em texto grande, ícones e campos, calculado.
+- Contraste de 4,5:1 em texto e 3:1 em texto grande, ícones e campos, calculado em todos os estados.
+- Nenhum componente com o visual padrão do sistema ou do navegador, fora o que ele não deixa trocar.
 - Tudo funciona por teclado, com foco visível, e em 320 px sem rolagem lateral. Toque de 44 px.
 - Valor exato nunca depende só de arrastar.
 - Todo campo tem rótulo de verdade (`label`), que não some ao digitar. Placeholder nunca faz esse papel.
